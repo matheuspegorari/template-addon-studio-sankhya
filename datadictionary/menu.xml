@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<metadados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../.gradle/metadados.xsd">
+    <!--
+    Para utilizar um ícone interno, substitua o arquivo dentro do Addon, seguindo o exemplo abaixo.
+    Observação: este diretório é público, portanto não inclua arquivos que não devem ser acessíveis externamente.
+    Caminho interno: vc > src > main > webapp > assets
+    -->
+    <menu id="template" description="Addon Template" icon="/$ctx/assets/icon.png">
+        <!--Exemplo de inclusão de pasta (folder)-->
+        <folder id="relatorios" description="Relatórios">
+            <!--
+            Exemplo de inclusão de Dashboard.
+            Construa o dashboard usando o Construtor de Componentes BI e o Construtor de Dashboard.
+            Os metadados devem ser exportados exclusivamente pelo Construtor de Dashboard.
+            -->
+            <dashboard id="dashboard" file="dashboardAtendimento.xml" description="Dashboard Atendimentos"/>
+        </folder>
+
+        <!-- Exemplo de interface de usuário (UI) -->
+        <ui id="TMP_ExemploHTML5" url="/$ctx/TMP_ExemploHTML5.xhtml5" description="Exemplo com HTML5"/>
+
+        <!--Exemplo de Tabela Hieráquica-->
+        <dynamicTreeView instance="TMP_HIERARQUICA" id="TMP_HIERARQUICA" description="Tabela Hierárquica"/>
+
+        <!--Exemplo de DynamicForm-->
+        <dynamicForm instance="TMP_Atendimento" id="TMP_Atendimento"  description="Atendimentos com DynamicForm"/>
+
+    </menu>
+
+</metadados>

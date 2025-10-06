@@ -1,0 +1,53 @@
+buildscript {
+
+    repositories{
+        mavenLocal()
+        mavenCentral()
+        maven {
+            url = uri("https://artifacts-partners.sankhya.com.br/repository/maven-releases")
+        }
+    }
+
+    dependencies {
+        classpath "br.com.sankhya.studio:gradle-plugin:2+"
+        classpath "com.google.devtools.ksp:symbol-processing-gradle-plugin:2.0.0-1.0.24"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.0"
+    }
+}
+
+/*
+substitua por seu domínio, por exemplo br.com.suaempresa
+*/
+group = '@@GROUP_ID@@'
+version="1.0.0"
+/*
+   Informe aqui uma breve descrição do seu projeto
+*/
+description = "@@ADDON_DESCRIPTION@@"
+
+apply(plugin: "br.com.sankhya.addonstudio")
+snkmodule {
+    // Informe aqui o caminho de instalação do WildFly. Exemplo: C:\wildfly_producao
+    serverFolder = '@@WILDFLY_HOME@@'
+    plataformaMinima = "4.28"
+}
+
+addon {
+    /*
+    Ao habilitar o recurso autoDDL os scripts de criação de tabelas em dbscripts são ignorados. Nesse caso,
+    as tabelas são criadas com base nas entidades incluídas em datadictionary*. Caso deseje criar manualmente
+    seus scripts, marque autoDDL=false
+    Para mais informações, consulte:
+    <a href="https://developer.sankhya.com.br/docs/02_autoddl">
+    */
+    autoDDL=@@ENABLE_AUTODDL@@
+    /*
+    Informe aqui a sua APPKEY.
+    Lembre-se de criar previamente sua solução e componente no Portal do Desenvolvedor.
+    */
+    appKey='@@APP_KEY@@'
+    /*
+    Informe aqui o nome da sua empresa
+     */
+    parceiroNome = "@@PARTNER_NAME@@"
+}
